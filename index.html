@@ -1,1 +1,119 @@
-# -hesoo-chicho
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HESOO × CHICHO ♥</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:#090711;color:white;
+ font-family:Tahoma,sans-serif;display:flex;align-items:center;
+ justify-content:center;overflow-x:hidden;padding:20px;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 20% 20%,#a855f722,transparent 45%),
+ radial-gradient(ellipse at 80% 80%,#ff35b522,transparent 45%);
+}
+.card{
+ position:relative;width:100%;max-width:440px;text-align:center;
+ padding:32px 22px;border:1px solid #ff35b588;border-radius:26px;
+ background:#130d1ddd;box-shadow:0 0 18px #ff35b555,0 0 55px #a855f733;
+}
+h1{font-size:30px;color:#ff75c8;text-shadow:0 0 15px #ff35b5}
+h2{font-size:23px;color:#fff}
+p{font-size:17px;line-height:2;color:#f8ddeb}
+.small{color:#ff9bd0;font-size:13px}
+button{
+ width:100%;padding:16px;margin-top:22px;border-radius:16px;
+ border:1px solid #ff75c8;background:linear-gradient(120deg,#a855f7,#e83e70);
+ color:white;font-size:17px;font-weight:bold;cursor:pointer;
+ box-shadow:0 0 10px #ff35b5,0 0 25px #ff35b588,0 0 45px #a855f755;
+ transition:.2s;
+}
+button:active{transform:scale(.96);box-shadow:0 0 25px #ff35b5}
+.page{display:none;animation:show .5s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:float 7s linear forwards;z-index:0;
+}
+@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="page active" id="p0">
+ <div class="small">♥ HESOO × CHICHO ♥</div>
+ <h1>A LITTLE SMILE</h1>
+ <h2>💗 ✨ 💗</h2>
+ <p>یه نفر اینجا هست که امروز باید کلی بخنده...<br>حدس بزن کیه؟</p>
+ <button onclick="go(1)">من؟ 😎</button>
+</div>
+
+<div class="page" id="p1">
+ <h1>معلومه که تووو! 😂❤️</h1>
+ <h2>🐱💗</h2>
+ <p>فکر کردی گربهٔ همسایه رو دعوت کردم؟ 😂</p>
+ <button onclick="go(2)">خب بعدش چی؟ 👀</button>
+</div>
+
+<div class="page" id="p2">
+ <h1>یه پیام مخصوص تو 💌</h1>
+ <p>می‌دونی مشکل تو چیه؟</p>
+ <h2 style="color:#ff75c8">بیش از حد دوست‌داشتنی‌ای! 😤💗</h2>
+ <button onclick="go(3)">بازم سورپرایز دارم؟ 🎁</button>
+</div>
+
+<div class="page" id="p3">
+ <h1>جعبهٔ مخصوص چیچو 🎁</h1>
+ <h2>سورپرایززز! 💖</h2>
+ <p>چیچو، امیدوارم امروز کلی بخندی.<br>تو دنیام هستی...</p>
+ <h2 style="color:#ff75c8">دوشت دالممم مامانی 🥺❤️</h2>
+ <div class="small">— حسوو ♥</div>
+ <button onclick="go(4)">صفحهٔ بعدی مونده هااا 👀</button>
+</div>
+
+<div class="page" id="p4">
+ <h1>اِ اِ! 😭</h1>
+ <h2>هنوز یه صفحه دیگه مونده هاااا 💗</h2>
+ <p>فکر کردی تموم شد؟!<br>هنوز یه حرف مهم مونده...</p>
+ <button onclick="go(5)">بزن بریم ببینیم چیههه 💕</button>
+</div>
+
+<div class="page" id="p5">
+ <h1>چیچوی من... 🥺❤️</h1>
+ <p>
+ می‌دونم شاید هنوز ازم ناراحتی و حق داری.
+ از ته دلم می‌خوام منو ببخشی.
+ اگه ناراحتت کردم واقعاً متأسفم.
+ نمی‌خوام با حرفام مجبورت کنم زود خوب بشی؛
+ فقط می‌خوام بدونی بودنت و لبخندت برام خیلی ارزشمنده.
+ </p>
+ <h2 style="color:#ff75c8">دوشت دالممم مامانی 🥺❤️</h2>
+ <div class="small">همیشه با عشق، حسوو ♥</div>
+ <button onclick="go(0)">از اول ببین ♥</button>
+</div>
+</div>
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['💗','❤️','💜','✨'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(15+Math.random()*18)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},650);
+</script>
+</body>
+                                                  </html>
+                                                  
